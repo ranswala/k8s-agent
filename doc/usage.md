@@ -84,6 +84,48 @@ Type `quit`, `exit`, or `q` to stop the agent.
 kubectl delete -f broken_pod.yaml
 ```
 
+### Try a healthy running pod
+
+Create the healthy pod from the repository root:
+
+```bash
+kubectl create namespace dev --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f running_pod.yaml
+```
+
+Wait for it to become ready:
+
+```bash
+kubectl wait --for=condition=Ready pod/running-pod -n dev --timeout=60s
+```
+
+Check its status:
+
+```bash
+kubectl get pod running-pod -n dev
+```
+
+Run the agent again:
+
+```bash
+python3 agent.py
+```
+
+Ask the AI:
+
+- `List the pods in the dev namespace`
+- `Describe the running-pod in the dev namespace`
+- `Show me the logs for the running-pod in the dev namespace`
+- `Show me the latest 20 log lines for the running-pod in the dev namespace`
+
+The `list_pods` tool shows the pod status, `describe_pod` shows conditions and container state, and `get_pod_logs` reads the timestamped heartbeat messages written by the pod.
+
+Clean up the healthy pod:
+
+```bash
+kubectl delete -f running_pod.yaml
+```
+
 ## Part 2: The MCP Server
 
 ### Step 1: Install FastMCP
