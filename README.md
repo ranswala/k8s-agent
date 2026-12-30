@@ -1,5 +1,5 @@
 # k8s-agent
-This is a local K8s AI agent. You can setup the K8s cluster locally.
+This is a local K8s AI agent. You can setup the K8s cluster locally. And integrate with claude desktop using FAST MCP. 
 
 ## Usage
 

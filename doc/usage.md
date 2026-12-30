@@ -4,10 +4,21 @@
 
 Two files:
 
-1. **[`agent.py`](../agent.py)** — LangChain agent with 3 Kubernetes tools
+1. **[`agent.py`](../agent.py)** — LangChain agent with 8 Kubernetes tools
 2. **[`mcp_server.py`](../mcp_server.py)** — MCP server that exposes the Kubernetes tools to MCP-compatible clients such as Claude Desktop
 
 Both files use `kubectl`, so they run commands against the Kubernetes cluster currently selected in your kubectl context.
+
+### Available Kubernetes tools
+
+- `list_pods` — list pods in a namespace
+- `describe_pod` — inspect pod events, conditions, and container details
+- `get_events` — list recent events in a namespace
+- `get_pod_logs` — read recent pod logs, with optional container and line count
+- `get_pod_yaml` — inspect the complete pod YAML
+- `get_nodes` — list Kind or Kubernetes nodes
+- `describe_node` — inspect node capacity, conditions, and events
+- `get_namespaces` — list available namespaces
 
 ## Part 1: The Agent
 
@@ -62,6 +73,8 @@ Try prompts such as:
 - `List the pods in the default namespace`
 - `Describe the broken-pod`
 - `Show me the recent events in the default namespace`
+- `Show me the logs for the broken-pod`
+- `Describe the Kind node`
 
 Type `quit`, `exit`, or `q` to stop the agent.
 
@@ -116,7 +129,7 @@ Get the repository path by running `pwd` in the repository root on macOS/Linux, 
 
 ### Step 3: Restart Claude Desktop
 
-Fully quit Claude Desktop (`Cmd+Q` on macOS, not just close the window) and reopen it. You should see a tools indicator showing 3 available tools.
+Fully quit Claude Desktop (`Cmd+Q` on macOS, not just close the window) and reopen it. You should see a tools indicator showing 8 available tools.
 
 ### Step 4: Test it
 
@@ -131,6 +144,8 @@ In Claude Desktop, ask:
 - `List the pods in my cluster`
 - `Describe the broken-pod`
 - `Show me the events in the default namespace`
+- `Show me the logs for the broken-pod`
+- `List the nodes and describe the Kind node`
 
 Claude Desktop calls your MCP server's tools to get the answers. The tools are the same as those used by `agent.py`, but the AI system is different.
 
