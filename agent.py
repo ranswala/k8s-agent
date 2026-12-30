@@ -1,6 +1,6 @@
 """
 Multi-Tool DevOps Agent — Kubernetes issues.
-Run: python3 module-3/agent.py
+Run from the repository root: python3 agent.py
 """
 
 import subprocess

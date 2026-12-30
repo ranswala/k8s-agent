@@ -1,6 +1,6 @@
 """
 MCP Server for Kubernetes Tools — exposes K8s tools to Claude Desktop via MCP.
-Run: python3 module-3/mcp_server.py
+Run from the repository root: python3 mcp_server.py
 """
 
 import subprocess

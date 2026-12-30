@@ -1,6 +1,10 @@
 # k8s-agent
 This is a local K8s AI agent. You can setup the K8s cluster locally.
 
+## Usage
+
+- [How to use the agent and MCP server](doc/usage.md)
+
 ## Prerequisites — Know Before You Go
 
 Get your machine ready.
@@ -45,8 +49,8 @@ ollama run gemma4 "Say hello in one sentence"
 ### Step 3: Clone the Repo
 
 ```bash
-git clone <>
-cd 
+git clone https://github.com/ranswala/k8s-agent.git
+cd k8s-agent
 ```
 
 ### Step 4: Create a Virtual Environment
